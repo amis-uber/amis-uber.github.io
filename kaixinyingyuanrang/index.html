@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开心影院_私人影院在线选片_观影社交与影讯推荐</title>
+<meta name="description" content="开心影院是主打轻松观影的品牌官方站，提供私人影院在线选片、观影社交活动、影讯推荐与会员服务，覆盖家庭观影与影迷社群。">
+<meta name="keywords" content="开心影院,私人影院,在线选片,观影社交,影讯推荐">
+<meta name="theme-color" content="#12343b">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --ink:#12343b;
+    --ink-2:#1c5560;
+    --brand:#e8574a;
+    --brand-2:#f6a03c;
+    --bg:#f4f8f9;
+    --card:#ffffff;
+    --line:#d9e5e7;
+    --muted:#4f6870;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(18,52,59,.10);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:clamp(15px,.55vw + 13px,17px);
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  ul{margin:0;padding:0;list-style:none}
+  h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+  h1{font-size:clamp(1.9rem,3.6vw,3rem);letter-spacing:.5px}
+  h2{font-size:clamp(1.4rem,2.2vw,2rem)}
+  h3{font-size:clamp(1.05rem,1.2vw,1.2rem)}
+  p{margin:0 0 1em}
+  .wrap{width:min(100% - 2.4rem,var(--maxw));margin-inline:auto}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5em;justify-content:center;
+    padding:.8em 1.5em;border-radius:999px;border:1px solid transparent;
+    font-weight:600;cursor:pointer;font-size:.95rem;transition:transform .2s,box-shadow .2s,background .2s,color .2s;
+  }
+  .btn:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(232,87,74,.32)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(232,87,74,.4)}
+  .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
+  .btn-ghost:hover{background:rgba(255,255,255,.26)}
+  .btn-line{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn-line:hover{border-color:var(--brand);color:var(--brand)}
+
+  /* header */
+  .site-header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(244,248,249,.88);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem;letter-spacing:1px}
+  .logo-mark{
+    width:36px;height:36px;border-radius:11px;flex:none;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    display:grid;place-items:center;color:#fff;font-size:1rem;
+  }
+  .nav{margin-left:auto;display:flex;align-items:center;gap:.2rem}
+  .nav a{
+    padding:.45em .85em;border-radius:999px;font-size:.94rem;color:var(--muted);
+    transition:background .2s,color .2s;
+  }
+  .nav a:hover,.nav a:focus-visible{background:#e3eef0;color:var(--ink)}
+  .nav a[aria-current="true"]{color:#fff;background:var(--ink-2)}
+  .nav-toggle{
+    display:none;margin-left:auto;background:#fff;border:1px solid var(--line);
+    width:44px;height:44px;border-radius:12px;cursor:pointer;font-size:1.2rem;color:var(--ink);
+  }
+  @media (max-width:860px){
+    .nav-toggle{display:block}
+    .nav{
+      position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+      flex-direction:column;align-items:stretch;padding:.5rem 1.2rem 1rem;gap:.2rem;
+      box-shadow:var(--shadow);margin-left:0;
+      max-height:0;overflow:hidden;opacity:0;pointer-events:none;transition:max-height .3s,opacity .25s,padding .3s;
+    }
+    .nav.open{max-height:420px;opacity:1;pointer-events:auto}
+    .nav a{padding:.75em .8em;border-radius:10px}
+  }
+
+  /* hero */
+  .hero{
+    position:relative;color:#fff;overflow:hidden;
+    background:linear-gradient(120deg,#0d2a30 0%,#12343b 45%,#1c5560 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(60% 70% at 85% 15%,rgba(246,160,60,.34),transparent 60%),
+               radial-gradient(50% 60% at 8% 90%,rgba(232,87,74,.4),transparent 65%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;
+    align-items:center;padding:clamp(2.4rem,5vw,4.6rem) 0;
+  }
+  .hero p.lead{font-size:clamp(1rem,1.1vw,1.12rem);color:#d9ecef;max-width:46ch}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5em;margin-bottom:1rem;
+    font-size:.82rem;letter-spacing:2px;text-transform:uppercase;
+    color:#ffd7a1;border:1px solid rgba(255,215,161,.45);padding:.35em 1em;border-radius:999px;
+    background:rgba(255,255,255,.06);
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.16)}
+  .hero-stats b{display:block;font-size:1.5rem;color:#fff}
+  .hero-stats span{font-size:.85rem;color:#b9d3d8}
+  .hero-media{border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.14)}
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr;gap:1.8rem}
+    .hero-media{order:-1}
+  }
+
+  section{padding:clamp(2.6rem,4.6vw,4.4rem) 0}
+  .sec-head{max-width:62ch;margin-bottom:2rem}
+  .sec-head .tag{color:var(--brand);font-weight:700;font-size:.86rem;letter-spacing:1.5px}
+  .sec-head h2{margin-top:.4rem}
+  .sec-head p{color:var(--muted)}
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+  @media (max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c3dadf}
+  .card .ico{
+    width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(135deg,#e6f2f3,#fdf0e2);font-size:1.25rem;margin-bottom:.9rem;
+  }
+  .card h3{margin-bottom:.4rem}
+  .card p{color:var(--muted);font-size:.94rem;margin-bottom:0}
+
+  /* filter */
+  .toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.6rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .chip{
+    padding:.42em 1.05em;border-radius:999px;border:1px solid var(--line);background:#fff;
+    font-size:.88rem;cursor:pointer;color:var(--muted);transition:.2s;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand)}
+  .chip.active{background:var(--ink-2);color:#fff;border-color:var(--ink-2)}
+  .search{
+    margin-left:auto;display:flex;align-items:center;gap:.5rem;background:#fff;
+    border:1px solid var(--line);border-radius:999px;padding:.4rem .5rem .4rem 1rem;
+    min-width:min(100%,260px);
+  }
+  .search input{border:none;outline:none;font:inherit;flex:1;background:transparent;padding:.3rem 0}
+  .search button{border:none;background:var(--brand);color:#fff;border-radius:999px;padding:.45em 1.1em;cursor:pointer;font:inherit;font-size:.86rem}
+  .search button:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+
+  .film-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.3rem}
+  .film{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+  }
+  .film:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .film-thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfeaec}
+  .film-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .film:hover .film-thumb img{transform:scale(1.07)}
+  .film-badge{
+    position:absolute;top:.7rem;left:.7rem;background:rgba(18,52,59,.82);color:#fff;
+    font-size:.75rem;padding:.25em .7em;border-radius:999px;backdrop-filter:blur(4px);
+  }
+  .film-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+  .film-body h3{font-size:1.02rem;margin:0}
+  .film-meta{font-size:.8rem;color:var(--muted);display:flex;gap:.6rem;flex-wrap:wrap}
+  .film-body p{font-size:.88rem;color:var(--muted);margin:0;flex:1}
+  .film-actions{display:flex;gap:.5rem;margin-top:.5rem;align-items:center}
+  .act{
+    display:inline-flex;align-items:center;gap:.35em;border:1px solid var(--line);background:#fff;
+    border-radius:999px;padding:.34em .8em;font-size:.82rem;cursor:pointer;color:var(--muted);transition:.2s;
+  }
+  .act:hover{border-color:var(--brand);color:var(--brand)}
+  .act.liked{background:#fff1ef;border-color:var(--brand);color:var(--brand);font-weight:600}
+  .act.saved{background:#eef7f8;border-color:var(--ink-2);color:var(--ink-2);font-weight:600}
+  .empty{text-align:center;color:var(--muted);padding:2.5rem 1rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+  /* feature strip */
+  .feature{background:#fff;border-block:1px solid var(--line)}
+  .feature-inner{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center}
+  @media (max-width:860px){.feature-inner{grid-template-columns:1fr;gap:1.6rem}}
+  .feature-figure{border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+  .feature ul{margin:1rem 0 1.4rem}
+  .feature li{position:relative;padding-left:1.6rem;margin-bottom:.65rem;color:var(--muted)}
+  .feature li::before{
+    content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;
+    background:var(--brand-2);
+  }
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;position:relative}
+  .step::before{
+    counter-increment:step;content:counter(step);
+    display:grid;place-items:center;width:34px;height:34px;border-radius:10px;
+    background:var(--ink-2);color:#fff;font-weight:700;margin-bottom:.8rem;font-size:.9rem;
+  }
+  .step h3{font-size:1rem}
+  .step p{font-size:.88rem;color:var(--muted);margin:0}
+  @media (max-width:860px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+  /* faq */
+  .faq-list{display:grid;gap:.8rem}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:transparent;border:none;font:inherit;font-weight:600;
+    padding:1rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;color:var(--ink);
+  }
+  .faq-q:hover{background:#f1f8f9}
+  .faq-q .sign{color:var(--brand);transition:transform .25s;flex:none}
+  .faq-item.open .faq-q .sign{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--muted);font-size:.94rem}
+  .faq-item.open .faq-a{max-height:340px}
+  .faq-a p{padding:0 1.2rem 1.1rem;margin:0}
+
+  /* cta band */
+  .cta-band{
+    background:linear-gradient(115deg,#12343b,#1c5560 60%,#2b6b76);
+    color:#fff;border-radius:26px;padding:clamp(2rem,4vw,3.2rem);
+    display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center;
+  }
+  @media (max-width:820px){.cta-band{grid-template-columns:1fr}}
+  .cta-band p{color:#cde3e7;margin-bottom:0}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:flex-end}
+  @media (max-width:820px){.cta-actions{justify-content:flex-start}}
+
+  /* footer */
+  .site-footer{background:#0f2a30;color:#c3d9dd;padding:3rem 0 1.6rem;margin-top:2rem}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+  @media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.footer-grid{grid-template-columns:1fr}}
+  .site-footer h3{color:#fff;font-size:1rem;margin-bottom:.9rem}
+  .site-footer a{color:#c3d9dd;font-size:.9rem;display:inline-block;padding:.18rem 0;transition:color .2s}
+  .site-footer a:hover{color:var(--brand-2)}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;font-size:.82rem;color:#8fb0b6;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between}
+
+  /* toast & top */
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+    background:var(--ink);color:#fff;padding:.75em 1.4em;border-radius:999px;font-size:.9rem;
+    opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:200;box-shadow:var(--shadow);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .to-top{
+    position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;color:var(--ink);font-size:1.1rem;cursor:pointer;
+    box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:150;
+  }
+  .to-top.show{opacity:1;pointer-events:auto}
+  .to-top:hover{background:var(--ink-2);color:#fff}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="开心影院 首页">
+      <span class="logo-mark" aria-hidden="true">♡</span>
+      <span>开心影院</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#about">品牌理念</a>
+      <a href="#features">观影体验</a>
+      <a href="#films">片单推荐</a>
+      <a href="#steps">入会流程</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">轻松观影 · 自在相聚</span>
+        <h1 id="hero-title">开心影院，让好片与好心情同时进场</h1>
+        <p class="lead">开心影院是一个面向家庭与影迷社群的观影品牌。我们把选片、私人影院包场、观影社交活动与影讯推荐整合在一起，让每一次走进影厅都成为开心散场、余味不散的经历。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#films">查看本周片单</a>
+          <a class="btn btn-ghost" href="#features">了解观影体验</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>12</b><span>城市门店</span></div>
+          <div><b>860+</b><span>累计片单</span></div>
+          <div><b>4.9</b><span>会员评分</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=70"
+             alt="开心影院影厅内景，暖色灯光与舒适座椅" width="1200" height="800" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">品牌理念</span>
+        <h2 id="about-title">开心影院为什么把“开心”放在片名之前</h2>
+        <p>好的观影体验不该只靠屏幕尺寸来衡量。开心影院从空间、片单、服务与社群四个方向同时下手，希望让看片这件事重新变得轻快、可分享、值得期待。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="ico" aria-hidden="true">🎬</span>
+          <h3>片单会说话</h3>
+          <p>开心影院每周更新私人影院在线选片清单，按情绪分区：治愈、热血、悬疑、亲子。选片顾问会用一句话讲清影片气质，减少纠结，让朋友聚会时更快定下影片。</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">🛋️</span>
+          <h3>空间更好相处</h3>
+          <p>影厅配置可调节灯光与沙发座，音量分档、字幕可调，适合家庭观影、生日包场与小型影迷沙龙。带上零食和毯子，观影过程可以像在家一样松弛。</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true">🤝</span>
+          <h3>观影社交更自然</h3>
+          <p>散场之后的十分钟最容易被浪费。开心影院在附近设置讨论角，提供话题卡与影评便签，让陌生人也能围绕同一部电影聊起来，把观影社交从尴尬变成习惯。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="feature" aria-labelledby="features-title">
+    <div class="wrap feature-inner">
+      <div class="feature-figure">
+        <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=1000&q=70"
+             alt="开心影院私人影厅的沙发与投影屏幕，灯光柔和" width="1000" height="667" loading="lazy">
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom:1rem">
+          <span class="tag">观影体验</span>
+          <h2 id="features-title">在开心影院，一场放映包含这些细节</h2>
+        </div>
+        <p>我们把设备、空间与流程拆成可以逐项确认的清单，任何一家门店都能按照同一套标准执行。这样无论你在哪个城市，走进开心影院都能获得稳定的观影感受。</p>
+        <ul>
+          <li>4K 激光放映与五点环绕声，亮度与对比度按影厅面积校准。</li>
+          <li>座椅间距留出余量，中途起身不必打扰邻座。</li>
+          <li>灯光与音量可分段调节，开场前十分钟自由试听。</li>
+          <li>散场后十分钟讨论角开放，影迷可留影评便签。</li>
+          <li>包场可预约生日、团建与亲子专场，含片单顾问对接。</li>
+        </ul>
+        <a class="btn btn-line" href="#films">看看本周适合几个人一起看</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="films" aria-labelledby="films-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">片单推荐</span>
+        <h2 id="films-title">开心影院本周片单：按心情挑一部</h2>
+        <p>以下是本周私人影院在线选片推荐，支持按类型筛选与关键词搜索。点击爱心可以记录喜欢，点击书签可以加入收藏，方便你到店时直接报片名。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="片单类型筛选">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="治愈">治愈</button>
+          <button class="chip" data-filter="悬疑">悬疑</button>
+          <button class="chip" data-filter="亲子">亲子</button>
+          <button class="chip" data-filter="热血">热血</button>
+        </div>
+        <form class="search" id="searchForm" role="search" aria-label="片单搜索">
+          <input type="search" id="searchInput" placeholder="搜索片名或关键词" aria-label="搜索片名或关键词">
+          <button type="submit">搜索</button>
+        </form>
+      </div>
+
+      <div class="film-grid" id="filmGrid">
+        <article class="film" data-cat="治愈" data-title="夏夜放映室">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=640&q=70"
+                 alt="《夏夜放映室》镜头中的老式放映机与光斑" width="640" height="400" loading="lazy">
+            <span class="film-badge">治愈 · 96分钟</span>
+          </div>
+          <div class="film-body">
+            <h3>夏夜放映室</h3>
+            <div class="film-meta"><span>剧情 / 生活</span><span>适合 2-4 人</span></div>
+            <p>暑假天台上临时搭起的幕布，收留了一群不想回家的孩子。适合家庭观影后一起聊聊童年。</p>
+            <div class="film-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="num">218</span></button>
+              <button class="act save" type="button" aria-pressed="false">🔖 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-cat="悬疑" data-title="第七排空座">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=640&q=70"
+                 alt="《第七排空座》中昏暗电影院走道的悬疑氛围" width="640" height="400" loading="lazy">
+            <span class="film-badge">悬疑 · 112分钟</span>
+          </div>
+          <div class="film-body">
+            <h3>第七排空座</h3>
+            <div class="film-meta"><span>悬疑 / 推理</span><span>适合 3 人以上</span></div>
+            <p>每晚同一座位都有人提前退场，放映员决定自己坐进去。谜题干净，散场后适合在讨论角复盘。</p>
+            <div class="film-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="num">341</span></button>
+              <button class="act save" type="button" aria-pressed="false">🔖 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-cat="亲子" data-title="云朵放映队">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=640&q=70"
+                 alt="《云朵放映队》中孩子们围着动画投影的温馨画面" width="640" height="400" loading="lazy">
+            <span class="film-badge">亲子 · 88分钟</span>
+          </div>
+          <div class="film-body">
+            <h3>云朵放映队</h3>
+            <div class="film-meta"><span>动画 / 冒险</span><span>适合亲子包场</span></div>
+            <p>一支骑着旧卡车到处放动画的小队伍，把故事带进没有屏幕的村庄。画面明快，讨论话题温和。</p>
+            <div class="film-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="num">176</span></button>
+              <button class="act save" type="button" aria-pressed="false">🔖 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-cat="热血" data-title="最后一卷胶片">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=640&q=70"
+                 alt="《最后一卷胶片》中胶片与放映机镜头的特写" width="640" height="400" loading="lazy">
+            <span class="film-badge">热血 · 104分钟</span>
+          </div>
+          <div class="film-body">
+            <h3>最后一卷胶片</h3>
+            <div class="film-meta"><span>纪录 / 体育</span><span>适合 4 人以上</span></div>
+            <p>一支业余队伍为守住老影院跑完最后一场城市放映接力。节奏干脆，适合团建包场一起看。</p>
+            <div class="film-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="num">259</span></button>
+              <button class="act save" type="button" aria-pressed="false">🔖 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-cat="治愈" data-title="热汤时刻">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=640&q=70"
+                 alt="《热汤时刻》中暖光下的一碗热汤与摊开的剧本" width="640" height="400" loading="lazy">
+            <span class="film-badge">治愈 · 92分钟</span>
+          </div>
+          <div class="film-body">
+            <h3>热汤时刻</h3>
+            <div class="film-meta"><span>剧情 / 美食</span><span>适合 2 人</span></div>
+            <p>深夜小店老板为每位客人留一碗汤，也留一段听完的时间。看完容易想找个朋友好好吃顿饭。</p>
+            <div class="film-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="num">302</span></button>
+              <button class="act save" type="button" aria-pressed="false">🔖 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-cat="悬疑" data-title="无声场次">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1518929458119-e5bf444c30f4?auto=format&fit=crop&w=640&q=70"
+                 alt="《无声场次》中空荡座椅与一束投影光" width="640" height="400" loading="lazy">
+            <span class="film-badge">悬疑 · 118分钟</span>
+          </div>
+          <div class="film-body">
+            <h3>无声场次</h3>
+            <div class="film-meta"><span>悬疑 / 剧情</span><span>适合影迷沙龙</span></div>
+            <p>一场全程静音的放映，观众却听到了本该出现的声音。音效设计是整部影片最大的看点。</p>
+            <div class="film-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ 喜欢 <span class="num">287</span></button>
+              <button class="act save" type="button" aria-pressed="false">🔖 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyState" hidden>没有匹配的影片，换个关键词或切换类型再试试。</p>
+    </div>
+  </section>
+
+  <section id="steps" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">入会流程</span>
+        <h2 id="steps-title">四步开始你在开心影院的观影计划</h2>
+        <p>不需要复杂注册，也不用提前很久准备。先在线上选片，再到门店确认场次，剩下的交给工作人员。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>在线选片</h3>
+          <p>在片单页筛选心情与人数，收藏感兴趣的影片，系统会记住你的偏好。</p>
+        </article>
+        <article class="step">
+          <h3>预约场次</h3>
+          <p>选择城市、日期与影厅类型，包场需求可直接留言说明人数与主题。</p>
+        </article>
+        <article class="step">
+          <h3>到店开场</h3>
+          <p>提前十五分钟入场，工作人员协助调灯光、音量与字幕，零食可自取。</p>
+        </article>
+        <article class="step">
+          <h3>散场交流</h3>
+          <p>讨论角留十分钟，写下影评便签，也可以在会员群继续话题。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">影讯与动态</span>
+        <h2 id="news-title">开心影院近期影讯</h2>
+        <p>关于片单更新、会员活动与观影社交的新消息，都会先发布在这里。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>冬季治愈片单上线</h3>
+          <p>12 月起，《热汤时刻》等六部治愈系影片进入常驻清单。会员可在周末场次免费领取热饮，亲子场次开放更早的入场时间，方便带娃家庭从容安排。</p>
+        </article>
+        <article class="card">
+          <h3>城市影迷沙龙第三期</h3>
+          <p>本期围绕《无声场次》的音效设计展开，映后由选片顾问与声音设计爱好者共同拆解场景。现场提供话题卡，鼓励第一次参加的朋友也开口发言。</p>
+        </article>
+        <article class="card">
+          <h3>包场预约开放至明年三月</h3>
+          <p>生日、团建与亲子专场均可提前预约。包场包含片单顾问一对一沟通、灯光与音量预设，以及散场后的讨论角使用时间。</p>
+        </article>
+        <article class="card">
+          <h3>会员积分兑换新规则</h3>
+          <p>观影、写影评便签、参与沙龙均可累积积分。积分可用于兑换零食组合、延长讨论角时间或优先预订热门场次。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">常见问题</span>
+        <h2 id="faq-title">关于开心影院的常见疑问</h2>
+        <p>第一次来开心影院的朋友常问的几个问题，答案都整理在这里。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">私人影院包场需要提前多久预约？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>周末与节假日建议提前 7 天预约，工作日提前 2 天通常可以安排。生日与亲子专场因为需要准备布置与安全提示，建议更早一些确认人数与时间。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">片单里的影片都支持自选吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>页面展示的片单都可以在门店直接选择，如需其他影片可提前留言，选片顾问会确认版权与场次。私人影院在线选片功能支持收藏与关键词搜索，到店后报片名即可。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">带孩子观影有哪些注意事项？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>亲子场次会调低音量并保留更高的环境亮度，座椅区留出活动空间。影厅内提供软垫与儿童耳机，建议提前告知孩子年龄，我们会推荐时长更短的影片。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">观影社交活动适合一个人参加吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>完全可以。讨论角会按座位分组发放话题卡，工作人员引导开场，避免冷场。每场活动都有明确结束时间，不想继续交流也可以安静离场。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="contact-title" style="color:#fff">想包场、想加入影迷社群，都可以先聊两句</h2>
+          <p>告诉我们要看什么片、几个人、什么时候方便，开心影院的选片顾问会给出场次建议与包场方案。门店地址与营业时间可在会员中心查看。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#films">先挑一部片</a>
+          <button class="btn btn-ghost" type="button" id="shareBtn">分享给朋友</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:#fff;margin-bottom:.8rem">
+          <span class="logo-mark" aria-hidden="true">♡</span>
+          <span>开心影院</span>
+        </div>
+        <p style="color:#9dbcc1;font-size:.9rem">开心影院专注轻松观影体验，提供私人影院在线选片、观影社交活动、影讯推荐与会员服务，让好片与好心情一起进场。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <a href="#about">品牌理念</a><br>
+        <a href="#features">观影体验</a><br>
+        <a href="#films">片单推荐</a><br>
+        <a href="#steps">入会流程</a>
+      </div>
+      <div>
+        <h3>热门主题</h3>
+        <a href="#films">私人影院在线选片</a><br>
+        <a href="#films">亲子包场片单</a><br>
+        <a href="#news">影迷沙龙活动</a><br>
+        <a href="#faq">观影常见问题</a>
+      </div>
+      <div>
+        <h3>服务时间</h3>
+        <p style="color:#9dbcc1;font-size:.9rem;margin:.2rem 0">周一至周日 10:00 - 23:00<br>包场预约请提前留言</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 开心影院 · 保留所有权利</span>
+      <span>轻松观影，开心散场</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "开心影院",
+  "url": "https://www.kaixinyingyuan.example/",
+  "description": "开心影院是提供私人影院在线选片、观影社交活动与影讯推荐的观影品牌。",
+  "slogan": "让好片与好心情同时进场",
+  "areaServed": "中国",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "availableLanguage": "zh-CN"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "开心影院",
+  "url": "https://www.kaixinyingyuan.example/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.kaixinyingyuan.example/#films",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && mainNav.classList.contains('open')){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* 片单筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var grid = document.getElementById('filmGrid');
+  var films = Array.prototype.slice.call(grid.querySelectorAll('.film'));
+  var emptyState = document.getElementById('emptyState');
+  var searchInput = document.getElementById('searchInput');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    films.forEach(function(f){
+      var okCat = currentFilter === 'all' || f.dataset.cat === currentFilter;
+      var okKw = !kw || f.dataset.title.toLowerCase().indexOf(kw) > -1 || f.dataset.cat.toLowerCase().indexOf(kw) > -1;
+      var show = okCat && okKw;
+      f.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyState.hidden = visible !== 0;
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('active'); });
+      c.classList.add('active');
+      currentFilter = c.dataset.filter;
+      applyFilter();
+    });
+  });
+  document.getElementById('searchForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    applyFilter();
+    if(!searchInput.value.trim()){ toast('请输入片名或关键词'); }
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.film .like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var num = btn.querySelector('.num');
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      var n = parseInt(num.textContent, 10);
+      num.textContent = liked ? n + 1 : n - 1;
+      btn.firstChild.nodeValue = liked ? '♥ 喜欢 ' : '♡ 喜欢 ';
+      toast(liked ? '已记录喜欢，到店可优先推荐' : '已取消喜欢');
+    });
+  });
+  document.querySelectorAll('.film .save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? '🔖 已收藏' : '🔖 收藏';
+      toast(saved ? '已加入收藏，到店报片名即可' : '已移出收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(location.href).then(function(){
+        toast('链接已复制，快分享给一起看片的朋友');
+      }).catch(function(){ toast('长按地址栏复制链接即可分享'); });
+    }else{
+      toast('长按地址栏复制链接即可分享');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮当前区块 */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var targets = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            var match = a.getAttribute('href') === '#' + en.target.id;
+            if(match){ a.setAttribute('aria-current','true'); }
+            else{ a.removeAttribute('aria-current'); }
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    targets.forEach(function(t){ io.observe(t); });
+  }
+})();
+</script>
+</body>
+</html>
